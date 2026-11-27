@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le pays des morts – Révisions de dictée (6e)</title>
+<style>
+:root{--navy:#1b2a49;--gold:#c9a227;--beige:#f5eddc;--card:#fffaf0;--ink:#1d2433;--ok:#2e7d4f;--ko:#b3392f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--beige);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
+header{background:var(--navy);color:var(--beige);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:5px solid var(--gold)}
+header small{color:var(--gold);display:block;font-size:.8rem}
+header h1{margin:0;font-size:1.5rem;font-weight:700}
+.score{background:var(--gold);color:var(--navy);padding:6px 14px;border-radius:20px;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;background:#e9dcc0}
+nav button{font:inherit;font-size:.95rem;border:2px solid var(--navy);background:transparent;color:var(--navy);padding:6px 12px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--navy);color:var(--beige)}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.panel{background:var(--card);border:1px solid #d9c9a0;border-radius:12px;padding:18px 20px}
+h2{color:var(--navy);margin-top:0}
+button.go{font:inherit;background:var(--navy);color:var(--beige);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin:4px 6px 4px 0}
+button.go:hover{background:#2c427a}
+.texte p{margin:.4em 0;font-size:1.15rem}
+mark{background:#f3dc8a;border-bottom:2px solid var(--gold);cursor:pointer;padding:0 2px;border-radius:3px}
+#def{background:var(--navy);color:var(--beige);padding:10px 14px;border-radius:8px;margin-top:10px;min-height:2.4em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.fc{font:inherit;min-height:110px;border:2px solid var(--gold);background:#fff;border-radius:10px;padding:10px;cursor:pointer;color:var(--navy);text-align:center}
+.fc b{font-size:1.2rem}
+.q{border-bottom:1px dashed #cdbb8c;padding:10px 0}
+input[type=text],input:not([type]),select,textarea{font:inherit;font-size:1rem;padding:5px 8px;border:2px solid #b9a770;border-radius:6px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:90px}
+.ch{font:inherit;font-size:1rem;margin:3px 6px 3px 0;padding:5px 12px;border:2px solid var(--navy);background:#fff;border-radius:8px;cursor:pointer}
+.ch.ok,.good{background:#d9f0e2;border-color:var(--ok)}
+.ch.ko,.bad{background:#f7dcd8;border-color:var(--ko)}
+.fb{font-size:.95rem;margin-left:6px}
+table{border-collapse:collapse}
+td,th{padding:4px 6px}
+.cw td{padding:0}
+.cw input{width:34px;height:34px;text-align:center;text-transform:uppercase;padding:0;border-radius:0;margin:0}
+.cw .n{position:absolute;font-size:.6rem;left:2px;top:0;color:var(--navy);pointer-events:none}
+.cw .c{position:relative}
+.cw .e{background:transparent}
+.d-ok{color:var(--ok);font-weight:700}.d-miss{color:var(--ko);text-decoration:underline wavy}.d-extra{color:#777;text-decoration:line-through}
+.note{font-size:.9rem;color:#5b5440}
+@media(max-width:520px){body{font-size:16px}.cw input{width:28px;height:28px}}
+</style></head><body>
+<header><div><small>Le Labo des Savoirs · Français 6e</small><h1>Le pays des morts – préparer ma dictée</h1></div><div class="score">⭐ <span id="pts">0</span> points</div></header>
+<nav id="nav"></nav>
+<main>
+
+<section class="panel texte" id="texte">
+<h2>1. Je lis et je comprends le texte</h2>
+<p class="note">Extrait de l’<i>Odyssée</i> d’Homère : Ulysse raconte son arrivée au pays des morts. Clique sur les mots surlignés pour voir leur définition.</p>
+<div id="txt"></div><div id="def">👆 Clique sur un mot surligné.</div>
+</section>
+
+<section class="panel" id="lexique" hidden>
+<h2>2. Le vocabulaire</h2>
+<p class="note">Retourne les cartes pour t’entraîner, puis écris chaque mot à partir de sa définition (n’oublie pas les accents !).</p>
+<div class="cards" id="cards"></div>
+<h3>Quel est le mot ?</h3><div id="lq"></div>
+<h3>QCM : la bonne définition</h3><div id="lm"></div>
+<h3>Phrases à compléter</h3><p class="note">Banque de mots : <b>libation · stérile · coudée · invoquer</b></p><div id="lt"></div><button class="go" onclick="ltCheck()">Corriger</button>
+<h3>Contraires, familles de mots et sens</h3><div id="lf"></div>
+<h3>J’écoute et j’écris le mot</h3><div id="la"></div>
+<button class="go" onclick="vocRender()">🔄 Nouvelle série d’exercices</button>
+</section>
+
+<section class="panel" id="verbes" hidden>
+<h2>3. Les verbes au passé simple</h2>
+<h3>Mémo : les terminaisons du passé simple</h3>
+<table style="border:1px solid #cdbb8c;margin-bottom:8px"><tr><th></th><th>1er groupe (-er)</th><th>2e et 3e groupes</th></tr><tr><td>je</td><td>-ai</td><td>-is (ou -us)</td></tr><tr><td>tu</td><td>-as</td><td>-is</td></tr><tr><td>il, elle, on</td><td>-a</td><td>-it</td></tr><tr><td>nous</td><td>-âmes</td><td>-îmes</td></tr><tr><td>vous</td><td>-âtes</td><td>-îtes</td></tr><tr><td>ils, elles</td><td>-èrent</td><td>-irent</td></tr></table>
+<h3>Repère les verbes</h3><p class="note">Clique sur tous les verbes conjugués de chaque phrase.</p><div id="vr"></div><button class="go" onclick="vrCheck()">Corriger</button>
+<h3>Analyse des verbes</h3>
+<p class="note">Pour chaque verbe : écris l’infinitif, choisis le groupe, la personne et le temps.</p>
+<div id="vq"></div>
+<button class="go" onclick="verbsCheck()">Corriger</button><button class="go" onclick="verbsRender()">Nouveaux verbes</button>
+<h3>Conjuguer au passé simple</h3><div id="cj"></div>
+<button class="go" onclick="cjCheck()">Corriger le tableau</button><button class="go" onclick="cjRender(1)">Autres verbes</button>
+<h3>Je complète au passé simple</h3><div id="vf"></div><button class="go" onclick="vfCheck()">Corriger</button>
+<h3>Passé simple ou imparfait ?</h3><div id="vt"></div>
+<button class="go" onclick="verbsRender();vfRender();vtRender()">🔄 Nouvelle série d’exercices</button>
+</section>
+
+<section class="panel" id="ortho" hidden>
+<h2>4. Orthographe lexicale et grammaticale</h2>
+<p class="note"><b>Lexicale</b> : comment s’écrit le mot (accents, doubles lettres). <b>Grammaticale</b> : les accords et les terminaisons.</p>
+<div id="oq"></div><button class="go" onclick="orthoRender()">Nouvelle série</button>
+</section>
+
+<section class="panel" id="mots" hidden>
+<h2>5. Mots croisés</h2>
+<p class="note">Écris les mots sans accent, une lettre par case.</p>
+<div style="overflow-x:auto"><table class="cw" id="grid"></table></div>
+<div id="clues"></div>
+<button class="go" onclick="cwCheck()">Vérifier</button><button class="go" onclick="cwReveal()">Voir la solution</button><span class="fb" id="cwfb"></span>
+</section>
+
+<section class="panel" id="dictee" hidden>
+<h2>6. Je m’entraîne à la dictée</h2>
+<p class="note">Écoute la phrase (autant de fois que tu veux), écris-la, puis corrige-toi. En vert : juste. En rouge : le mot attendu. Barré : mot en trop.</p>
+<p><b>Phrase <span id="dn">1</span> / <span id="dt"></span></b></p>
+<button class="go" onclick="say(S[di])">🔊 Écouter</button>
+<textarea id="dtx" placeholder="Écris la phrase ici…" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+<button class="go" onclick="dictCheck()">Corriger</button><button class="go" onclick="dictNext()">Phrase suivante</button>
+<div id="dres" style="margin-top:10px"></div>
+</section>
+</main>
+
+<script>
+let pts=0;const $=s=>document.querySelector(s);
+const add=n=>{pts+=n;$('#pts').textContent=pts};
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+const flat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const TABS=[['texte','📜 Texte'],['lexique','📖 Vocabulaire'],['verbes','✍️ Verbes'],['ortho','🔤 Orthographe'],['mots','🧩 Mots croisés'],['dictee','🎧 Dictée']];
+$('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" onclick="tab('${t[0]}')">${t[1]}</button>`).join('');
+function tab(id){document.querySelectorAll('main .panel').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
+tab('texte');
+
+/* ---------- Texte ---------- */
+const S=["Le soleil se coucha, les rues se couvraient d’ombre quand le navire arriva aux limites du profond Océan.","C’est là que vivent les Cimmériens, dans le brouillard et les nuées que les rayons du soleil ne percent jamais.","Une nuit de mort enveloppe sans cesse ces misérables.","On échoua le navire.","On sortit les bêtes et on longea l’Océan jusqu’au lieu que nous avait indiqué Circé.","De mon épée aiguë, je creusai une fosse d’une coudée en long et en large.","Je fis tout autour les libations aux morts de lait miellé d’abord, puis de vin doux, et enfin d’eau.","Par-dessus, je répandis la farine blanche.","J’invoquais alors longtemps les têtes sans force des morts.","Je leur promis de sacrifier sur un bûcher, dès mon retour à Ithaque, ma meilleure vache stérile."];
+const DEF={libations:'<b>Libation</b> : action de répandre un liquide en offrande à une divinité, lors d’un sacrifice.',stérile:'<b>Stérile</b> : sans vie, ne pouvant donner la vie.',coudée:'<b>Coudée</b> : ancienne mesure de longueur (50 cm).',invoquais:'<b>Invoquer</b> : appeler à l’aide par des prières. Ici : « j’invoquais » (imparfait).',longea:'<b>Longea</b> : longer, 1er groupe, 3e personne du singulier, passé simple, indicatif.',creusai:'<b>Creusai</b> : creuser, 1er groupe, 1re personne du singulier, passé simple, indicatif.',fis:'<b>Fis</b> : faire, 3e groupe, 1re personne du singulier, passé simple, indicatif.'};
+$('#txt').innerHTML='<h3>Le pays des morts</h3><p>'+S.map(s=>s.replace(new RegExp('\\b('+Object.keys(DEF).join('|')+')(?![\\p{L}])','gu'),m=>`<mark onclick="$('#def').innerHTML=DEF['${m}']">${m}</mark>`)).join(' ')+'</p>';
+
+/* ---------- Vocabulaire ---------- */
+const LEX=[['libation','Action de répandre un liquide en offrande à une divinité, lors d’un sacrifice.'],['stérile','Sans vie, ne pouvant donner la vie.'],['coudée','Ancienne mesure de longueur (50 cm).'],['invoquer','Appeler à l’aide par des prières.']];
+$('#cards').innerHTML=LEX.map((l,i)=>`<button class="fc" onclick="this.dataset.b=this.dataset.b?'':1;this.innerHTML=this.dataset.b?'${l[1].replace(/'/g,"\\'")}':'<b>${l[0]}</b><br><small>(clique pour la définition)</small>'"><b>${l[0]}</b><br><small>(clique pour la définition)</small></button>`).join('');
+$('#lq').innerHTML=LEX.map((l,i)=>`<div class="q" data-i="${i}"><i>${l[1]}</i><br>→ <input type="text" size="12" placeholder="${l[0][0]}${'_'.repeat(l[0].length-1)}" onkeydown="if(event.key==='Enter')lexCheck(${i})"> <button class="go" onclick="lexCheck(${i})">Vérifier</button><span class="fb"></span></div>`).join('');
+function lexCheck(i){const q=document.querySelectorAll('#lq .q')[i],ok=norm(q.querySelector('input').value)===LEX[i][0],f=q.querySelector('.fb');
+ f.textContent=ok?'✅ Bravo !':'❌ Essaie encore (accents ?)';f.className='fb '+(ok?'d-ok':'d-miss');if(ok&&!q.dataset.d){q.dataset.d=1;add(2)}}
+
+/* ---------- Verbes ---------- */
+const P=['1re sing.','2e sing.','3e sing.','1re plur.','2e plur.','3e plur.'];
+const V=[{f:'longea',inf:'longer',g:'1er',p:'3e sing.',t:'passé simple'},{f:'creusai',inf:'creuser',g:'1er',p:'1re sing.',t:'passé simple'},{f:'fis',inf:'faire',g:'3e',p:'1re sing.',t:'passé simple'},{f:'échoua',inf:'échouer',g:'1er',p:'3e sing.',t:'passé simple'},{f:'sortit',inf:'sortir',g:'3e',p:'3e sing.',t:'passé simple'},{f:'répandis',inf:'répandre',g:'3e',p:'1re sing.',t:'passé simple'},{f:'promis',inf:'promettre',g:'3e',p:'1re sing.',t:'passé simple'},{f:'invoquais',inf:'invoquer',g:'1er',p:'1re sing.',t:'imparfait'},{f:'arriva',inf:'arriver',g:'1er',p:'3e sing.',t:'passé simple'},{f:'vivent',inf:'vivre',g:'3e',p:'3e plur.',t:'présent'}];
+let VL=[];
+function verbsRender(){VL=shuffle(V).slice(0,6);$('#vq').innerHTML=VL.map((v,i)=>`<div class="q"><b>${v.f}</b> <input type="text" class="inf" placeholder="infinitif" size="10"> <select class="g"><option value="">groupe</option><option>1er</option><option>2e</option><option>3e</option></select> <select class="p"><option value="">personne</option>${P.map(x=>`<option>${x}</option>`).join('')}</select> <select class="t"><option value="">temps</option><option>passé simple</option><option>imparfait</option><option>présent</option></select><span class="fb"></span></div>`).join('')}
+function verbsCheck(){document.querySelectorAll('#vq .q').forEach((q,i)=>{const v=VL[i],r=[norm(q.querySelector('.inf').value)===v.inf,q.querySelector('.g').value===v.g,q.querySelector('.p').value===v.p,q.querySelector('.t').value===v.t],n=r.filter(Boolean).length,f=q.querySelector('.fb');
+ f.innerHTML=n===4?' ✅':` ❌ ${n}/4 → ${v.inf}, ${v.g} groupe, ${v.p}, ${v.t}`;f.className='fb '+(n===4?'d-ok':'d-miss');if(n===4&&!q.dataset.d){q.dataset.d=1;add(3)}})}
+verbsRender();
+const CJ={creuser:['creusai','creusas','creusa','creusâmes','creusâtes','creusèrent'],longer:['longeai','longeas','longea','longeâmes','longeâtes','longèrent'],faire:['fis','fis','fit','fîmes','fîtes','firent'],échouer:['échouai','échouas','échoua','échouâmes','échouâtes','échouèrent'],sortir:['sortis','sortis','sortit','sortîmes','sortîtes','sortirent'],répandre:['répandis','répandis','répandit','répandîmes','répandîtes','répandirent'],promettre:['promis','promis','promit','promîmes','promîtes','promirent'],arriver:['arrivai','arrivas','arriva','arrivâmes','arrivâtes','arrivèrent'],invoquer:['invoquai','invoquas','invoqua','invoquâmes','invoquâtes','invoquèrent']},PR=['je','tu','il / elle / on','nous','vous','ils / elles'];
+let CK=['creuser','longer','faire'];
+function cjRender(r){if(r)CK=shuffle(Object.keys(CJ)).slice(0,3);cjDone=0;$('#cj').innerHTML='<div style="overflow-x:auto"><table><tr><th></th>'+CK.map(k=>`<th>${k}</th>`).join('')+'</tr>'+PR.map((p,i)=>`<tr><td>${p}</td>`+CK.map(k=>`<td><input type="text" size="10" data-k="${k}" data-r="${i}"></td>`).join('')+'</tr>').join('')+'</table></div>'}
+let cjDone=0;cjRender(0);
+function cjCheck(){let n=0;document.querySelectorAll('#cj input').forEach(i=>{const ok=norm(i.value)===CJ[i.dataset.k][i.dataset.r];i.className=ok?'good':'bad';if(ok)n++});if(n>cjDone){add(n-cjDone);cjDone=n}$('#cj').dataset.s=n}
+
+/* ---------- Orthographe ---------- */
+const O=[
+{k:'lexicale',q:'Je creusai une fosse d’une <u>…</u> en long et en large.',a:'coudée',c:['coudé','coudee'],e:'« coudée » est un nom féminin : accent aigu et e final.'},
+{k:'lexicale',q:'Je fis les <u>…</u> aux morts.',a:'libations',c:['libassions','libattions'],e:'libation : un seul b, un seul s à la place du « t » → on écrit « -ation ».'},
+{k:'lexicale',q:'… ma meilleure vache <u>…</u>.',a:'stérile',c:['stéril','sterile'],e:'stérile : accent aigu sur le premier e, e final.'},
+{k:'lexicale',q:'C’est là que vivent les <u>…</u>.',a:'Cimmériens',c:['Cimériens','Cimmeriens'],e:'Cimmériens : deux m et un accent aigu.'},
+{k:'lexicale',q:'J’<u>…</u> alors longtemps les têtes sans force des morts.',a:'invoquais',c:['invocais','envoquais'],e:'invoquer garde le « qu » à toutes les formes.'},
+{k:'lexicale',q:'… sacrifier sur un <u>…</u>.',a:'bûcher',c:['buchet','bucher'],e:'bûcher : accent circonflexe sur le u, finale en -er.'},
+{k:'lexicale',q:'De mon épée <u>…</u>, je creusai une fosse.',a:'aiguë',c:['aigue','aigüe'],e:'aiguë : le tréma est sur le e.'},
+{k:'grammaticale',q:'Les rues se <u>…</u> d’ombre.',a:'couvraient',c:['couvrait','couvrais'],e:'Sujet « les rues » (pluriel) → -aient.'},
+{k:'grammaticale',q:'On <u>…</u> le navire.',a:'échoua',c:['échouas','échouèrent'],e:'Sujet « on » → 3e personne du singulier : -a.'},
+{k:'grammaticale',q:'Je <u>…</u> tout autour les libations.',a:'fis',c:['fit','fits'],e:'Passé simple de faire avec « je » : fis.'},
+{k:'grammaticale',q:'Une nuit de mort <u>…</u> sans cesse ces misérables.',a:'enveloppe',c:['enveloppent','enveloppes'],e:'Le sujet est « une nuit » (singulier), pas « mort ».'},
+{k:'grammaticale',q:'On <u>…</u> les bêtes.',a:'sortit',c:['sortis','sortie'],e:'Sujet « on » → sortit (3e pers. du sing., passé simple).'},
+{k:'grammaticale',q:'Je leur <u>…</u> de sacrifier une vache.',a:'promis',c:['promit','promits'],e:'Passé simple de promettre avec « je » : promis.'},
+{k:'grammaticale',q:'Les rayons du soleil ne <u>…</u> jamais le brouillard.',a:'percent',c:['perce','perces'],e:'Sujet « les rayons » (pluriel) → -ent.'}];
+function orthoRender(){$('#oq').innerHTML=shuffle(O).slice(0,8).map(o=>`<div class="q" data-a="${o.a}"><span class="note">(${o.k})</span> ${o.q}<br>${shuffle([o.a,...o.c]).map(x=>`<button class="ch">${x}</button>`).join('')}<div class="fb">${''}</div><div class="note" hidden>${o.e}</div></div>`).join('')}
+$('#oq').addEventListener('click',e=>{const b=e.target.closest('.ch'),q=b&&b.closest('.q');if(!q||q.dataset.d)return;q.dataset.d=1;const ok=b.textContent===q.dataset.a;b.classList.add(ok?'ok':'ko');if(!ok)[...q.querySelectorAll('.ch')].find(x=>x.textContent===q.dataset.a).classList.add('ok');else add(1);q.querySelector('.note[hidden]').hidden=false});
+orthoRender();
+
+/* ---------- Mots croisés ---------- */
+const CW=[['LIBATION',6,1,'h','Action de répandre un liquide en offrande à une divinité.'],['CREUSAI',0,2,'v','Creuser : 1re personne du singulier, passé simple.'],['LONGEA',1,4,'v','Longer : 3e personne du singulier, passé simple.'],['STERILE',2,6,'v','Sans vie, ne pouvant donner la vie.'],['OCEAN',2,8,'v','Les Cimmériens vivent aux limites du profond…'],['INVOQUER',8,0,'h','Appeler à l’aide par des prières (infinitif).']];
+const cells={},starts={};
+CW.forEach(w=>{for(let i=0;i<w[0].length;i++){const r=w[3]==='h'?w[1]:w[1]+i,c=w[3]==='h'?w[2]+i:w[2];cells[r+','+c]=w[0][i]}starts[w[1]+','+w[2]]=1});
+let num=0;const nums={};Object.keys(starts).sort((a,b)=>{const[x,y]=a.split(',').map(Number),[p,q]=b.split(',').map(Number);return x-p||y-q}).forEach(k=>nums[k]=++num);
+$('#grid').innerHTML=Array.from({length:9},(_,r)=>'<tr>'+Array.from({length:9},(_,c)=>{const k=r+','+c;return cells[k]?`<td class="c"><span class="n">${nums[k]||''}</span><input maxlength="1" data-k="${k}"></td>`:'<td><div style="width:34px;height:34px"></div></td>'}).join('')+'</tr>').join('');
+const cl=d=>CW.filter(w=>w[3]===d).map(w=>`<li value="${nums[w[1]+','+w[2]]}">${w[4]}</li>`).join('');
+$('#clues').innerHTML=`<h4>Horizontalement</h4><ul style="list-style:none;padding:0">${CW.filter(w=>w[3]==='h').map(w=>`<li><b>${nums[w[1]+','+w[2]]}.</b> ${w[4]}</li>`).join('')}</ul><h4>Verticalement</h4><ul style="list-style:none;padding:0">${CW.filter(w=>w[3]==='v').map(w=>`<li><b>${nums[w[1]+','+w[2]]}.</b> ${w[4]}</li>`).join('')}</ul>`;
+let cwWon=0;
+function cwCheck(){let bad=0,empty=0;document.querySelectorAll('#grid input').forEach(i=>{const v=flat(i.value);if(!v){empty++;i.className='';return}const ok=v===cells[i.dataset.k];i.className=ok?'good':'bad';if(!ok)bad++});
+ $('#cwfb').textContent=bad?`❌ ${bad} lettre(s) fausse(s)`:empty?`Il reste ${empty} case(s) à remplir.`:'🎉 Bravo, grille réussie !';if(!bad&&!empty&&!cwWon){cwWon=1;add(10)}}
+function cwReveal(){document.querySelectorAll('#grid input').forEach(i=>{i.value=cells[i.dataset.k];i.className=''})}
+
+/* ---------- Dictée ---------- */
+let di=0;$('#dt').textContent=S.length;
+function say(t){if(!('speechSynthesis' in window)){alert('Lecture vocale indisponible ici : demande à un adulte de te dicter la phrase.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.8;speechSynthesis.speak(u)}
+function diff(a,b){const n=a.length,m=b.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);let i=0,j=0;const o=[];while(i<n&&j<m){if(a[i]===b[j]){o.push(['ok',a[i]]);i++;j++}else if(L[i+1][j]>=L[i][j+1])o.push(['miss',a[i++]]);else o.push(['extra',b[j++]])}while(i<n)o.push(['miss',a[i++]]);while(j<m)o.push(['extra',b[j++]]);return o}
+function dictCheck(){const a=S[di].split(' '),b=$('#dtx').value.replace(/'/g,'’').trim().split(/\s+/).filter(Boolean),d=diff(a,b),ok=d.filter(x=>x[0]==='ok').length;
+ $('#dres').innerHTML=d.map(x=>`<span class="d-${x[0]}">${x[0]==='miss'?'['+x[1]+']':x[1]}</span>`).join(' ')+`<p><b>${ok} / ${a.length}</b> mots justes ${ok===a.length&&d.length===a.length?'🎉 Phrase parfaite !':''}</p>`;
+ const k='d'+di;if(ok===a.length&&d.length===a.length&&!$('#dres').dataset[k]){$('#dres').dataset[k]=1;add(5)}}
+function dictNext(){di=(di+1)%S.length;$('#dn').textContent=di+1;$('#dtx').value='';$('#dres').innerHTML='';say(S[di])}
+
+/* ---------- Exercices supplémentaires ---------- */
+function mcqHtml(L){return L.map(o=>`<div class="q mq">${o.q}<br>${shuffle([[o.a,1],...o.c.map(x=>[x,0])]).map(x=>`<button class="ch" data-ok="${x[1]}">${x[0]}</button>`).join('')}<div class="note" hidden>${o.e||''}</div></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('.mq .ch'),q=b&&b.closest('.mq');if(!q||q.dataset.d)return;q.dataset.d=1;const ok=b.dataset.ok==='1';b.classList.add(ok?'ok':'ko');if(ok)add(1);else q.querySelector('[data-ok="1"]').classList.add('ok');const n=q.querySelector('.note');if(n.textContent)n.hidden=false});
+const MEAN={libation:'Action de répandre un liquide en offrande à une divinité.',stérile:'Sans vie, ne pouvant donner la vie.',coudée:'Ancienne mesure de longueur (50 cm).',invoquer:'Appeler à l’aide par des prières.'};
+const FAM=[
+{q:'Quel est le contraire de <b>stérile</b> ?',a:'fécond',c:['pauvre','sec'],e:'Une terre ou un animal fécond peut donner la vie.'},
+{q:'Quel mot est de la même famille que <b>invoquer</b> ?',a:'invocation',c:['invitation','évocation'],e:'invoquer → une invocation (même racine).'},
+{q:'Quel mot est de la même famille que <b>creuser</b> ?',a:'un creux',c:['un crayon','une crête'],e:'creuser → un creux, creusé.'},
+{q:'De quelle partie du corps vient le mot <b>coudée</b> ?',a:'le coude',c:['le pied','la main'],e:'La coudée était la distance du coude au bout des doigts.'},
+{q:'Quel est le synonyme de <b>misérables</b> dans le texte ?',a:'malheureux',c:['méchants','paresseux'],e:'Les Cimmériens vivent dans la nuit et le brouillard : ce sont des malheureux.'},
+{q:'Une <b>libation</b> est offerte…',a:'à une divinité',c:['à un roi','à un ami'],e:'On verse un liquide en offrande aux dieux ou aux morts.'}];
+const WA=['libation','stérile','coudée','invoquer','Cimmériens','bûcher','aiguë','miellé','Ithaque','Circé'];
+let TL=[];
+function vocRender(){
+ $('#lm').innerHTML=mcqHtml(Object.keys(MEAN).map(k=>({q:'Que signifie <b>'+k+'</b> ?',a:MEAN[k],c:shuffle(Object.keys(MEAN).filter(x=>x!==k)).slice(0,2).map(x=>MEAN[x]),e:''})));
+ TL=[['Ulysse verse du lait, du vin et de l’eau : il fait une','libation'],['Cette vache ne peut pas avoir de veau : elle est','stérile'],['Une','coudée'],['Ulysse veut','invoquer']];
+ const sfx=['pour les morts.','.','mesure environ cinquante centimètres.','les morts en les appelant par des prières.'];
+ const opts=shuffle(Object.keys(MEAN));
+ $('#lt').innerHTML=TL.map((t,i)=>`<div class="q">${t[0]} <select><option value="">…</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select> ${sfx[i]}<span class="fb"></span></div>`).join('');
+ $('#lf').innerHTML=mcqHtml(shuffle(FAM).slice(0,4));
+ TA=shuffle(WA).slice(0,5);
+ $('#la').innerHTML=TA.map((w,i)=>`<div class="q"><button class="go" onclick="say(TA[${i}])">🔊 Écouter</button> <input type="text" size="14" placeholder="écris le mot"> <button class="go" onclick="laCheck(${i})">Vérifier</button><span class="fb"></span></div>`).join('')}
+let TA=[];
+function ltCheck(){document.querySelectorAll('#lt .q').forEach((q,i)=>{const ok=q.querySelector('select').value===TL[i][1],f=q.querySelector('.fb');f.textContent=ok?' ✅':' ❌ '+TL[i][1];f.className='fb '+(ok?'d-ok':'d-miss');if(ok&&!q.dataset.d){q.dataset.d=1;add(2)}})}
+function laCheck(i){const q=document.querySelectorAll('#la .q')[i],ok=q.querySelector('input').value.trim()===TA[i],f=q.querySelector('.fb');f.textContent=ok?' ✅ Bien écrit !':' ❌ Attendu : '+TA[i];f.className='fb '+(ok?'d-ok':'d-miss');if(ok&&!q.dataset.d){q.dataset.d=1;add(2)}}
+vocRender();
+
+const VR=[['On sortit les bêtes et on longea l’Océan.',['sortit','longea']],['Je fis les libations puis je répandis la farine.',['fis','répandis']],['Je creusai une fosse et j’invoquais les morts.',['creusai','j’invoquais']]];
+$('#vr').innerHTML=VR.map(v=>`<p class="q">`+v[0].split(' ').map(w=>{const c=w.replace(/[.,]/g,'');return `<span class="tk" data-v="${v[1].includes(c)?1:0}" onclick="this.classList.toggle('sel')">${w}</span>`}).join(' ')+'</p>').join('');
+const st=document.createElement('style');st.textContent='.tk{cursor:pointer;padding:1px 3px;border-radius:4px}.tk:hover{background:#f3dc8a}.tk.sel{background:var(--gold);color:var(--navy)}.tk.good{background:#d9f0e2;outline:2px solid var(--ok)}.tk.bad{background:#f7dcd8;outline:2px solid var(--ko)}';document.head.appendChild(st);
+function vrCheck(){document.querySelectorAll('#vr .q').forEach(q=>{let all=1;q.querySelectorAll('.tk').forEach(t=>{const sel=t.classList.contains('sel'),v=t.dataset.v==='1';t.classList.remove('good','bad');if(sel&&v)t.classList.add('good');else if(sel!==v){t.classList.add('bad');all=0}});if(all&&!q.dataset.d){q.dataset.d=1;add(3)}})}
+
+const VP=[['Hier, je (creuser)','une fosse.','creusai'],['Le navire (arriver)','au port.','arriva'],['Nous (longer)','la rive.','longeâmes'],['Tu (faire)','une offrande.','fis'],['Ils (sortir)','les bêtes.','sortirent'],['Je (répandre)','la farine.','répandis'],['Elle (échouer)','le bateau.','échoua'],['Vous (promettre)','un sacrifice.','promîtes'],['Les marins (creuser)','un trou.','creusèrent'],['Il (faire)','une libation.','fit'],['Je (sortir)','les bêtes.','sortis'],['Nous (invoquer)','les morts.','invoquâmes']];
+let VF=[];
+function vfRender(){VF=shuffle(VP).slice(0,8);$('#vf').innerHTML=VF.map(v=>`<div class="q">${v[0]} <input type="text" size="11"> ${v[1]}<span class="fb"></span></div>`).join('')}
+function vfCheck(){document.querySelectorAll('#vf .q').forEach((q,i)=>{const ok=norm(q.querySelector('input').value)===VF[i][2],f=q.querySelector('.fb');f.textContent=ok?' ✅':' ❌ '+VF[i][2];f.className='fb '+(ok?'d-ok':'d-miss');if(ok&&!q.dataset.d){q.dataset.d=1;add(2)}})}
+const VT=[['Le soleil <u>se coucha</u>','passé simple','Action ponctuelle et terminée.'],['Les rues <u>se couvraient</u> d’ombre','imparfait','Description : c’est le décor, l’action dure.'],['J’<u>invoquais</u> longtemps les morts','imparfait','Action qui dure : imparfait.'],['Je <u>creusai</u> une fosse','passé simple','Action de premier plan, terminée.'],['On <u>échoua</u> le navire','passé simple','Action ponctuelle : passé simple.'],['Les Cimmériens <u>vivent</u> dans le brouillard','présent','Vérité qui dure : présent.']];
+function vtRender(){$('#vt').innerHTML=mcqHtml(shuffle(VT).slice(0,5).map(v=>({q:v[0],a:v[1],c:['passé simple','imparfait','présent'].filter(x=>x!==v[1]),e:v[2]})))}
+vfRender();vtRender();
+</script></body></html>
